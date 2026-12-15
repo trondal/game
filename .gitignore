@@ -4,7 +4,7 @@
 
 # Library files
 obj/*.o
-bin/main
+bin/*
 
 # C VScode temp files
 main.dSYM

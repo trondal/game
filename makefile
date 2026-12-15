@@ -22,13 +22,17 @@ OBJ=obj
 SRCS=$(wildcard $(SRC)/*.c)
 OBJS=$(patsubst $(SRC)/%.c, $(OBJ)/%.o, $(SRCS))
 BINDIR=bin
-BIN=$(BINDIR)/main
+BIN=$(BINDIR)/game
 
-all:$(BIN)
+all: run
+
+build: $(BIN)
+
+run: $(BIN)
+	./$(BIN)
 
 $(BIN):$(OBJS)
 	$(CC) $(CFLAGS) $(OBJS) -o $@ $(SDL_LIBS)
-	./$(BIN)
 
 $(OBJ)/%.o:$(SRC)/%.c
 	$(CC) $(CFLAGS) -c $< -o $@
