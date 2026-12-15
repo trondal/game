@@ -1,7 +1,7 @@
 CC=clang
 
 SDL_CFLAGS := $(patsubst -I%,-isystem %,$(shell pkgconf --cflags sdl3))
-SDL_LIBS   := $(shell pkgconf --libs sdl3)
+SDL_LIBS   := $(shell pkgconf --libs sdl3 sdl3-ttf sdl3-image)
 
 CFLAGS :=                # start empty
 CFLAGS += -g             # debug info for gdb/lldb
