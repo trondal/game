@@ -15,9 +15,10 @@ static TTF_TextEngine* text_engine = NULL;
 static TTF_Text* text = NULL;
 static SDL_Texture* bg = NULL;
 static SDL_Texture* reticle = NULL;
+static SDL_Texture* soldier = NULL;
 
 float WINDOW_WIDTH = 1600.0f;
-int WINDOW_HEIGHT = 1200.0f;
+float WINDOW_HEIGHT = 1200.0f;
 
 char* GAME_TITLE = "Shooter Game 🔥";
 
@@ -72,6 +73,15 @@ SDL_AppResult SDL_AppInit([[maybe_unused]] void** appstate,
     SDL_Log("Could not load %s: %s", bgpath, SDL_GetError());
   }
 
+  // load soldier image
+  char soldier_path[512];
+  SDL_snprintf(soldier_path, sizeof soldier_path, "%s../assets/arab.png",
+               SDL_GetBasePath());
+  soldier = IMG_LoadTexture(renderer, soldier_path);
+  if (!soldier) {
+    SDL_Log("Could not load %s: %s", soldier_path, SDL_GetError());
+  }
+
   // load reticle
   char reticle_path[512];
   SDL_snprintf(reticle_path, sizeof reticle_path, "%s../assets/reticle.svg",
@@ -114,9 +124,14 @@ SDL_AppResult SDL_AppIterate([[maybe_unused]] void* appstate) {
   // show reticle
   float rw, rh;
   SDL_GetTextureSize(reticle, &rw, &rh);
-  SDL_FRect dst = {(WINDOW_WIDTH - rw) / 2.0f, (WINDOW_HEIGHT - rh) / 2.0f, rw,
-                   rh};
-  SDL_RenderTexture(renderer, reticle, NULL, &dst);
+  SDL_FRect reticle_dest = {(WINDOW_WIDTH - rw) / 2.0f,
+                            (WINDOW_HEIGHT - rh) / 2.0f, rw, rh};
+  SDL_RenderTexture(renderer, reticle, NULL, &reticle_dest);
+
+  float sw, sh;
+  SDL_GetTextureSize(soldier, &sw, &sh);
+  SDL_FRect soldier_dest = {400.0f, 600.0f, sw, sh};
+  SDL_RenderTexture(renderer, soldier, NULL, &soldier_dest);
 
   /* put the newly-cleared rendering on the screen. */
   SDL_RenderPresent(renderer);
