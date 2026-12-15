@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" width="160" height="160">
+  <defs>
+    <radialGradient id="shade" cx="50%" cy="50%" r="50%">
+      <stop offset="0%"   stop-color="#000" stop-opacity="0"/>
+      <stop offset="70%"  stop-color="#000" stop-opacity="0"/>
+      <stop offset="90%"  stop-color="#000" stop-opacity="0.25"/>
+      <stop offset="100%" stop-color="#000" stop-opacity="0.55"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Kantskygge -->
+  <circle cx="80.5" cy="80.5" r="79.5" fill="url(#shade)"/>
+
+  <!-- Skala, streker og avstandsmåler (1 px) -->
+  <path fill="none" stroke="#111" stroke-width="1" d="M20 80.5H75 M86 80.5H141 M74.5 76V80 M68.5 76V80 M62.5 76V80 M56.5 76V80 M44.5 76V80 M38.5 76V80 M32.5 76V80 M26.5 76V80 M86.5 76V80 M92.5 76V80 M98.5 76V80 M104.5 76V80 M116.5 76V80 M122.5 76V80 M128.5 76V80 M134.5 76V80 M50.5 72V80 M20.5 72V80 M110.5 72V80 M140.5 72V80 M80.5 128V144 M24 128.5H70"/>
+
+  <!-- Siktemerker -->
+  <polyline fill="none" stroke="#111" stroke-width="1" points="72.5,88.5 80.5,80.5 88.5,88.5"/>
+  <polyline fill="none" stroke="#111" stroke-width="1" points="76.5,102.5 80.5,98.5 84.5,102.5"/>
+  <polyline fill="none" stroke="#111" stroke-width="1" points="76.5,114.5 80.5,110.5 84.5,114.5"/>
+  <polyline fill="none" stroke="#111" stroke-width="1" points="76.5,126.5 80.5,122.5 84.5,126.5"/>
+
+  <!-- Avstandskurve -->
+  <polyline fill="none" stroke="#111" stroke-width="1" points="24.50,122.50 27.25,122.18 30.00,121.83 32.75,121.44 35.50,121.00 38.25,120.50 41.00,119.93 43.75,119.27 46.50,118.50 49.25,117.59 52.00,116.50 54.75,115.17 57.50,113.50 60.25,111.36 63.00,108.50 65.75,104.50 68.50,98.50"/>
+
+  <!-- Tall (7 px pikselfont) -->
+  <path fill="#111" shape-rendering="crispEdges" d="M17 84h1v1h-1z M16 85h2v1h-2z M17 86h1v1h-1z M17 87h1v1h-1z M17 88h1v1h-1z M17 89h1v1h-1z M16 90h3v1h-3z M22 84h3v1h-3z M21 85h1v1h-1z M25 85h1v1h-1z M21 86h1v1h-1z M25 86h1v1h-1z M21 87h1v1h-1z M25 87h1v1h-1z M21 88h1v1h-1z M25 88h1v1h-1z M21 89h1v1h-1z M25 89h1v1h-1z M22 90h3v1h-3z M48 84h5v1h-5z M48 85h1v1h-1z M48 86h4v1h-4z M52 87h1v1h-1z M52 88h1v1h-1z M48 89h1v1h-1z M52 89h1v1h-1z M49 90h3v1h-3z M108 84h5v1h-5z M108 85h1v1h-1z M108 86h4v1h-4z M112 87h1v1h-1z M112 88h1v1h-1z M108 89h1v1h-1z M112 89h1v1h-1z M109 90h3v1h-3z M137 84h1v1h-1z M136 85h2v1h-2z M137 86h1v1h-1z M137 87h1v1h-1z M137 88h1v1h-1z M137 89h1v1h-1z M136 90h3v1h-3z M142 84h3v1h-3z M141 85h1v1h-1z M145 85h1v1h-1z M141 86h1v1h-1z M145 86h1v1h-1z M141 87h1v1h-1z M145 87h1v1h-1z M141 88h1v1h-1z M145 88h1v1h-1z M141 89h1v1h-1z M145 89h1v1h-1z M142 90h3v1h-3z M21 109h1v1h-1z M20 110h2v1h-2z M21 111h1v1h-1z M21 112h1v1h-1z M21 113h1v1h-1z M21 114h1v1h-1z M20 115h3v1h-3z M26 109h3v1h-3z M25 110h1v1h-1z M29 110h1v1h-1z M25 111h1v1h-1z M29 111h1v1h-1z M25 112h1v1h-1z M29 112h1v1h-1z M25 113h1v1h-1z M29 113h1v1h-1z M25 114h1v1h-1z M29 114h1v1h-1z M26 115h3v1h-3z M34 107h3v1h-3z M33 108h1v1h-1z M37 108h1v1h-1z M33 109h1v1h-1z M37 109h1v1h-1z M34 110h3v1h-3z M33 111h1v1h-1z M37 111h1v1h-1z M33 112h1v1h-1z M37 112h1v1h-1z M34 113h3v1h-3z M46 105h2v1h-2z M45 106h1v1h-1z M44 107h1v1h-1z M44 108h4v1h-4z M44 109h1v1h-1z M48 109h1v1h-1z M44 110h1v1h-1z M48 110h1v1h-1z M45 111h3v1h-3z M58 100h1v1h-1z M57 101h2v1h-2z M56 102h1v1h-1z M58 102h1v1h-1z M55 103h1v1h-1z M58 103h1v1h-1z M55 104h5v1h-5z M58 105h1v1h-1z M58 106h1v1h-1z M61 93h3v1h-3z M60 94h1v1h-1z M64 94h1v1h-1z M64 95h1v1h-1z M63 96h1v1h-1z M62 97h1v1h-1z M61 98h1v1h-1z M60 99h5v1h-5z"/>
+
+  <!-- Ytre ring -->
+  <circle cx="80.5" cy="80.5" r="79" fill="none" stroke="#222" stroke-width="1"/>
+</svg>
