@@ -6,7 +6,7 @@ SDL_LIBS   := $(shell pkgconf --libs sdl3 sdl3-ttf sdl3-image)
 CFLAGS :=                # start empty
 CFLAGS += -g             # debug info for gdb/lldb
 CFLAGS += -O1            # light optimization, still debuggable
-CFLAGS += -std=c23       # use the C23 standard
+CFLAGS += -std=c11       # use the C11 standard
 CFLAGS += -Wall          # common warnings
 CFLAGS += -Wextra        # extra warnings
 CFLAGS += -Wpedantic     # strict ISO C compliance
