@@ -12,3 +12,7 @@ main.dSYM
 vscode
 .vscode/*
 
+#bear
+compile_flags.txt
+.cache
+
