@@ -9,12 +9,10 @@
 
 #define SDL_FLAGS SDL_INIT_VIDEO
 
-struct Game {
+typedef struct Game {
   SDL_Window* window;
   SDL_Renderer* renderer;
-};
-
-static struct Game game = {0};
+} GameState;
 
 static TTF_Font* font1 = NULL;
 static TTF_Font* font2 = NULL;
@@ -24,23 +22,29 @@ static SDL_Texture* bg_texture = NULL;
 static SDL_Texture* reticle_texture = NULL;
 static SDL_Texture* soldier_texture = NULL;
 
-int WINDOW_WIDTH = 1600;
-int WINDOW_HEIGHT = 1200;
+int WINDOW_WIDTH = 600;
+int WINDOW_HEIGHT = 400;
 
 char* GAME_TITLE = "Shooter Game";
 
 SDL_AppResult SDL_AppInit(void** appstate, int argc, char* argv[]) {
-  (void)appstate;
   (void)argc;
   (void)argv;
+
+  GameState* gs = SDL_calloc(1, sizeof(GameState));  // nullstilt
+  if (!gs) {
+    return SDL_APP_FAILURE;
+  }
+  *appstate = gs;  // gi den til SDL
+
   SDL_SetAppMetadata("Shooter", "1.0", "org.trondal.shooter");
   if (!SDL_Init(SDL_FLAGS)) {
     SDL_Log("Kunne ikke initialisere SDL: %s", SDL_GetError());
     return SDL_APP_FAILURE;
   }
 
-  game.window = SDL_CreateWindow(GAME_TITLE, WINDOW_WIDTH, WINDOW_HEIGHT, 0);
-  if (!game.window) {
+  gs->window = SDL_CreateWindow(GAME_TITLE, WINDOW_WIDTH, WINDOW_HEIGHT, 0);
+  if (!gs->window) {
     SDL_Log("Couldn't create window: %s", SDL_GetError());
     return SDL_APP_FAILURE;
   }
@@ -55,13 +59,13 @@ SDL_AppResult SDL_AppInit(void** appstate, int argc, char* argv[]) {
     return SDL_APP_FAILURE;
   }
 
-  if (!SDL_SetWindowIcon(game.window, icon_surface)) {
+  if (!SDL_SetWindowIcon(gs->window, icon_surface)) {
     SDL_Log("Error loading icon surface: %s\n", SDL_GetError());
     return SDL_APP_FAILURE;
   }
 
-  game.renderer = SDL_CreateRenderer(game.window, NULL);
-  if (!game.renderer) {
+  gs->renderer = SDL_CreateRenderer(gs->window, NULL);
+  if (!gs->renderer) {
     SDL_Log("Couldn't create window: %s", SDL_GetError());
     return SDL_APP_FAILURE;
   }
@@ -85,7 +89,7 @@ SDL_AppResult SDL_AppInit(void** appstate, int argc, char* argv[]) {
   TTF_AddFallbackFont(font1, font2);
   // set text color with empty text
 
-  text_engine = TTF_CreateRendererTextEngine(game.renderer);
+  text_engine = TTF_CreateRendererTextEngine(gs->renderer);
 
   text = TTF_CreateText(text_engine, font1, "", 0);
   TTF_SetTextColor(text, 239, 67, 0, 255);
@@ -94,7 +98,7 @@ SDL_AppResult SDL_AppInit(void** appstate, int argc, char* argv[]) {
   char bgpath[512];
   SDL_snprintf(bgpath, sizeof bgpath, "%s../assets/unsplash.jpg",
                SDL_GetBasePath());
-  bg_texture = IMG_LoadTexture(game.renderer, bgpath);
+  bg_texture = IMG_LoadTexture(gs->renderer, bgpath);
   if (!bg_texture) {
     SDL_Log("Could not load %s: %s", bgpath, SDL_GetError());
   }
@@ -103,7 +107,7 @@ SDL_AppResult SDL_AppInit(void** appstate, int argc, char* argv[]) {
   char soldier_path[512];
   SDL_snprintf(soldier_path, sizeof soldier_path, "%s../assets/terrorist.png",
                SDL_GetBasePath());
-  soldier_texture = IMG_LoadTexture(game.renderer, soldier_path);
+  soldier_texture = IMG_LoadTexture(gs->renderer, soldier_path);
   if (!soldier_texture) {
     SDL_Log("Could not load %s: %s", soldier_path, SDL_GetError());
   }
@@ -112,7 +116,7 @@ SDL_AppResult SDL_AppInit(void** appstate, int argc, char* argv[]) {
   char reticle_path[512];
   SDL_snprintf(reticle_path, sizeof reticle_path, "%s../assets/reticle.svg",
                SDL_GetBasePath());
-  reticle_texture = IMG_LoadTexture(game.renderer, reticle_path);
+  reticle_texture = IMG_LoadTexture(gs->renderer, reticle_path);
   if (!reticle_texture) {
     SDL_Log("Could not load %s: %s", reticle_path, SDL_GetError());
   }
@@ -124,6 +128,7 @@ SDL_AppResult SDL_AppInit(void** appstate, int argc, char* argv[]) {
 SDL_AppResult SDL_AppEvent(void* appstate, SDL_Event* event) {
   (void)appstate;
   (void)event;
+  // GameState* gs = appstate;
   if (event->type == SDL_EVENT_QUIT) {
     return SDL_APP_SUCCESS;
   }
@@ -131,10 +136,10 @@ SDL_AppResult SDL_AppEvent(void* appstate, SDL_Event* event) {
 }
 
 SDL_AppResult SDL_AppIterate(void* appstate) {
-  (void)appstate;
+  GameState* gs = appstate;
 
-  SDL_RenderClear(game.renderer);
-  SDL_RenderTexture(game.renderer, bg_texture, NULL, NULL);
+  SDL_RenderClear(gs->renderer);
+  SDL_RenderTexture(gs->renderer, bg_texture, NULL, NULL);
 
   // render text
   float center_width =
@@ -149,26 +154,30 @@ SDL_AppResult SDL_AppIterate(void* appstate) {
   SDL_GetTextureSize(reticle_texture, &rw, &rh);
   SDL_FRect reticle_dest = {((float)WINDOW_WIDTH - rw) / 2.0f,
                             ((float)WINDOW_HEIGHT - rh) / 2.0f, rw, rh};
-  SDL_RenderTexture(game.renderer, reticle_texture, NULL, &reticle_dest);
+  SDL_RenderTexture(gs->renderer, reticle_texture, NULL, &reticle_dest);
 
   float sw, sh;
   SDL_GetTextureSize(soldier_texture, &sw, &sh);
-  SDL_FRect soldier_dest = {400.0f, 600.0f, sw, sh};
-  SDL_RenderTexture(game.renderer, soldier_texture, NULL, &soldier_dest);
+  SDL_FRect soldier_dest = {50.0f, 10.0f, sw, sh};
+  SDL_RenderTexture(gs->renderer, soldier_texture, NULL, &soldier_dest);
 
   /* put the newly-cleared rendering on the screen. */
-  SDL_RenderPresent(game.renderer);
+  SDL_RenderPresent(gs->renderer);
 
   return SDL_APP_CONTINUE;
 }
 
 void SDL_AppQuit(void* appstate, SDL_AppResult result) {
-  (void)appstate;
   (void)result;
-  TTF_CloseFont(font1);
-  TTF_CloseFont(font2);
-  SDL_DestroyTexture(bg_texture);
-  SDL_DestroyTexture(reticle_texture);
-  SDL_DestroyTexture(soldier_texture);
+  GameState* gs = appstate;
+  if (gs) {
+    SDL_DestroyTexture(bg_texture);
+    SDL_DestroyTexture(reticle_texture);
+    SDL_DestroyTexture(soldier_texture);
+    TTF_CloseFont(font1);
+    TTF_CloseFont(font2);
+    SDL_free(gs);
+  }
+
   SDL_Log("Quit called on window");
 }
